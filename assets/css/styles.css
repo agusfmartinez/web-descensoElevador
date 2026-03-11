@@ -1,0 +1,246 @@
+/* ============================================================
+   Descenso Elevador — Custom Styles
+   Complementa Tailwind CSS con estilos específicos de la marca
+   ============================================================ */
+
+/* ——————————————————————————————————————
+   1. FUENTES CUSTOM FALLBACK
+—————————————————————————————————————— */
+* {
+  box-sizing: border-box;
+}
+
+/* ——————————————————————————————————————
+   2. HERO BACKGROUND
+—————————————————————————————————————— */
+.hero-bg {
+  background: linear-gradient(
+    135deg,
+    #f0faf4 0%,
+    #ffffff 40%,
+    #f8fffe 70%,
+    #f0faf4 100%
+  );
+}
+
+/* Subtle grain texture overlay */
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.015'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+/* ——————————————————————————————————————
+   3. HEADER STATES
+—————————————————————————————————————— */
+#header {
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+#header .header-inner {
+  transition: background 0.3s ease, box-shadow 0.3s ease, border-radius 0.3s ease;
+}
+
+/* ——————————————————————————————————————
+   4. SCROLL REVEAL
+—————————————————————————————————————— */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered children */
+.reveal:nth-child(2) { transition-delay: 0.08s; }
+.reveal:nth-child(3) { transition-delay: 0.16s; }
+.reveal:nth-child(4) { transition-delay: 0.24s; }
+.reveal:nth-child(5) { transition-delay: 0.32s; }
+.reveal:nth-child(6) { transition-delay: 0.40s; }
+
+/* ——————————————————————————————————————
+   5. HERO CONTENT ANIMATION
+—————————————————————————————————————— */
+.hero-content > * {
+  animation: heroFadeUp 0.8s ease forwards;
+  opacity: 0;
+}
+
+.hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+.hero-content > *:nth-child(2) { animation-delay: 0.25s; }
+.hero-content > *:nth-child(3) { animation-delay: 0.4s; }
+.hero-content > *:nth-child(4) { animation-delay: 0.55s; }
+.hero-content > *:nth-child(5) { animation-delay: 0.65s; }
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ——————————————————————————————————————
+   6. SERVICE CARDS
+—————————————————————————————————————— */
+.service-card {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.35s ease,
+              border-color 0.25s ease;
+}
+
+/* ——————————————————————————————————————
+   7. BENEFIT CARDS
+—————————————————————————————————————— */
+.benefit-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ——————————————————————————————————————
+   8. FAQ STYLES
+—————————————————————————————————————— */
+.faq-content {
+  transition: all 0.3s ease;
+}
+
+.faq-item:focus-within {
+  outline: none;
+}
+
+/* ——————————————————————————————————————
+   9. TESTIMONIAL CARDS
+—————————————————————————————————————— */
+.testimonial-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ——————————————————————————————————————
+   10. BLOG CARDS
+—————————————————————————————————————— */
+.blog-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ——————————————————————————————————————
+   11. ABOUT PHOTO PLACEHOLDER
+—————————————————————————————————————— */
+.about-photo-placeholder {
+  transition: transform 0.3s ease;
+}
+
+.about-photo-placeholder:hover {
+  transform: scale(1.01);
+}
+
+/* ——————————————————————————————————————
+   12. GRID PATTERN (Blog cards bg)
+—————————————————————————————————————— */
+.bg-grid-pattern {
+  background-image: 
+    linear-gradient(rgba(0,0,0,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ——————————————————————————————————————
+   13. FOCUS VISIBLE GLOBAL
+—————————————————————————————————————— */
+:focus-visible {
+  outline: 2px solid #4ab87c;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Remove default outline for mouse users */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ——————————————————————————————————————
+   14. SMOOTH SCROLLBAR (Firefox)
+—————————————————————————————————————— */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #2d9d60 #f0faf4;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8f8f8;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #2d9d60;
+  border-radius: 10px;
+}
+
+/* ——————————————————————————————————————
+   15. SELECTION COLOR
+—————————————————————————————————————— */
+::selection {
+  background-color: #b2e6c8;
+  color: #0a2619;
+}
+
+/* ——————————————————————————————————————
+   16. PRINT STYLES
+—————————————————————————————————————— */
+@media print {
+  #header,
+  .fixed,
+  #mobile-menu {
+    display: none !important;
+  }
+
+  body {
+    font-size: 12pt;
+    color: #000;
+  }
+
+  a {
+    color: #000;
+    text-decoration: underline;
+  }
+}
+
+/* ——————————————————————————————————————
+   17. MOBILE OPTIMIZATIONS
+—————————————————————————————————————— */
+@media (max-width: 640px) {
+  .hero-content h1 {
+    font-size: clamp(1.875rem, 8vw, 3rem);
+  }
+
+  /* Reduce motion for users who prefer it */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .hero-content > *,
+    .service-card,
+    .benefit-card {
+      animation: none !important;
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}
+
+/* ——————————————————————————————————————
+   18. DARK MODE (si se activa en futuro)
+—————————————————————————————————————— */
+/* @media (prefers-color-scheme: dark) {
+   Future dark mode styles here
+} */

@@ -1,0 +1,16 @@
+/* TEAM */
+Responsable: Emmanuel Fernández
+Marca: Descenso Elevador
+Sitio: descensoelevador.com.ar
+Email: {{EMAIL}}
+Ubicación: Argentina
+
+/* SITIO */
+Última actualización: 2025-01
+Estándares: HTML5, CSS3, WAI-ARIA
+Componentes: Tailwind CSS, Google Fonts
+Software: HTML estático (no CMS)
+
+/* GRACIAS */
+Tailwind CSS: tailwindcss.com
+Google Fonts: fonts.google.com
